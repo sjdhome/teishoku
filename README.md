@@ -26,7 +26,7 @@ The agent installs the Skill for its harness and, if you want, pins the current 
 
 Only decisions the author personally uses and is willing to be accountable for, long term. Requests outside the menu stop — they are recorded as candidates, never improvised.
 
-The menu is organized by area, and areas are added only as real decisions accumulate. The first area being written is [menu/frontend](menu/frontend/README.md), covering the frontend of standard SaaS / CRUD web apps; backend, infrastructure, tooling and other areas follow the same format when their time comes. This project is pre-1.0 and has no published decisions yet — structure precedes content deliberately, and content grows out of real use, not the other way around.
+The menu is organized by area, and areas are added only as real decisions accumulate. The first area is [menu/frontend](menu/frontend/README.md): 16 decisions covering the frontend of standard SaaS / CRUD web apps, from language and framework to testing and error reporting. Backend, infrastructure, tooling and other areas follow the same format when their time comes — content grows out of real use, not the other way around.
 
 ## Repository layout
 
@@ -50,4 +50,4 @@ Dual-licensed by kind. Prose content — everything under `menu/`, `advisories/`
 
 ## Status
 
-Pre-1.0. No decisions published yet. Menu content is not open to contribution (one chef); pitfall reports and out-of-menu candidates are welcome as issues.
+Pre-1.0. The frontend menu is written (16 decisions); there are no advisories or pitfalls yet, and the Skill has not been exercised against a real project. Menu content is not open to contribution (one chef); pitfall reports and out-of-menu candidates are welcome as issues.
