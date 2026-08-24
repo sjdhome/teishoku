@@ -131,8 +131,8 @@ def main():
                                       "Implementation", "Verification", "Sunset"])
         if did:
             if did in decisions:
-                err(path, f"duplicate decision id {did} (also in {decisions[did]})")
-            decisions[did] = path.relative_to(ROOT)
+                err(path, f"duplicate decision id {did} (also in {decisions[did].relative_to(ROOT)})")
+            decisions[did] = path
 
     for path in md_files("advisories"):
         fm, _ = parse(path)

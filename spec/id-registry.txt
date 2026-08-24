@@ -1,3 +1,18 @@
 # Append-only registry of decision IDs.
 # Every decision file's ID must be listed here; entries are never removed,
 # even when a decision is superseded or retired. CI enforces both directions.
+fe-language
+fe-framework
+fe-styling
+fe-formatting
+fe-build
+fe-data
+fe-schema
+fe-testing
+fe-components
+fe-forms
+fe-lint
+fe-routing
+fe-project-layout
+fe-errors
+fe-e2e
