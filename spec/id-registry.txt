@@ -1,0 +1,3 @@
+# Append-only registry of decision IDs.
+# Every decision file's ID must be listed here; entries are never removed,
+# even when a decision is superseded or retired. CI enforces both directions.
