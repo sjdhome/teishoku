@@ -58,4 +58,4 @@ Dual-licensed by kind. Prose content — everything under `menu/`, `advisories/`
 
 ## Status
 
-Pre-1.0. The frontend menu is written (16 decisions); there are no advisories or pitfalls yet, and the Skill has not been exercised against a real project. Menu content is not open to contribution (one chef); pitfall reports and out-of-menu candidates are welcome as issues.
+Pre-1.0. The frontend menu is written (16 decisions) and dogfooded: [teishoku.org](https://teishoku.org) is built from it at a pinned commit, and deploying that site produced the first pitfall entry. There are no advisories yet, and the onboarding flow has not been exercised end-to-end from a cold start. Menu content is not open to contribution (one chef); pitfall reports and out-of-menu candidates are welcome as issues.
