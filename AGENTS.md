@@ -34,5 +34,5 @@ For every new or changed decision, in one change: write the file under `menu/<ar
 
 ## Repository operations
 
-- There is no npm package and none is planned; anything web lives under the author's own domain (`teishoku.sjdhome.com`). Do not register packages or domains.
+- There is no npm package and none is planned; anything web lives at `teishoku.org` (registered and owned by the author). Do not register packages or domains.
 - When menu content changes, sweep the README's "What is in the menu" and "Status" sections and the area README tables for claims the change made stale (decision counts, "no X yet" statements).
