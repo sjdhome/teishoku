@@ -4,6 +4,14 @@
 
 Teishoku (定食) is a Japanese set meal: a fixed, complete, coordinated combination — no choices to make, reliably good, every day. This repository applies that idea to decision-making: one person's opinionated, versioned menu of decisions — what to choose, how to implement it, and under which conditions it holds — maintained with release-engineering discipline. It is general-purpose: it will grow to cover every kind of decision the author makes and is willing to stand behind. The first productized consumer is coding agents (Claude Code, Codex, pi, ...) executing the web-app menu on behalf of product creators who cannot independently review engineering choices.
 
+## Why
+
+Two problems, one mechanism.
+
+**Decision paralysis.** Every layer of a modern web stack offers a dozen defensible choices, and the energy spent weighing them is energy not spent building. *Rework* — and plenty of books since — made the point long ago: don't burn your best hours agonizing over details; get the thing you actually want to make out the door. The set meal exists so that choosing takes zero time: order it and start building.
+
+**Long-term maintenance.** The real cost of a choice arrives years later — the abandoned library, the breaking major, the security patch nobody applied. A decision on this menu is therefore a maintained artifact, not a recommendation: pinned majors, recorded rationale and rejected alternatives, sunset criteria, migration plans, and advisories that reach even the oldest pin. The deliberation you skip today does not come back as debt tomorrow.
+
 ## How it works
 
 - The whole repository is the menu. A **menu version is a git commit hash**.
