@@ -17,7 +17,7 @@ Teishoku (定食) is a Japanese set meal: a fixed, complete, coordinated combina
 Tell your agent:
 
 ```text
-Read ONBOARDING.md in <repository URL or local path> and set up Teishoku.
+Read https://github.com/sjdhome/teishoku/blob/master/ONBOARDING.md and set up Teishoku.
 ```
 
 The agent installs the Skill for its harness and, if you want, pins the current project. See [ONBOARDING.md](ONBOARDING.md).
