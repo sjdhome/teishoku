@@ -35,10 +35,12 @@ Full user journeys through a real browser against a production build: the critic
 - Add the script `"test:e2e": "playwright test"` on top of the `fe-build` contract; CI runs it after `pnpm test`. Enable `trace: "on-first-retry"`.
 - Locate elements with user-facing locators (`getByRole`, `getByLabel`); CSS/XPath selectors and `waitForTimeout` are review-blocking.
 - Keep the suite small and journey-shaped; anything assertable at component level belongs in `fe-testing`.
+- Version pin: `@playwright/test` 1 (minors and patches float; the next major enters only through a menu change with a Migrations entry).
 
 ## Verification
 
 - `pnpm test:e2e` exits 0 against a fresh production build.
+- `node -e "process.exit(require('./node_modules/@playwright/test/package.json').version.startsWith('1.')?0:1)"` exits 0 (pinned major).
 - `rg -n "waitForTimeout|page\.locator\(['\"]css=|xpath=" e2e/` returns nothing.
 - `pnpm test` collects no files from `e2e/`, and `playwright test` collects no co-located `*.test.ts` files.
 

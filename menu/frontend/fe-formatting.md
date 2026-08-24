@@ -40,6 +40,7 @@ Every file type Prettier supports in the repository: TypeScript, CSS, JSON, Mark
   The plugin line applies only when `fe-styling` is adopted; otherwise the file is `{}`, serving purely as the project-root marker.
 
 - Add a `.prettierignore` for generated output (`.next/`, build artifacts, lockfiles if noisy).
+- Version pin: `prettier` 3 (minors and patches float; the next major enters only through a menu change with a Migrations entry). `prettier-plugin-tailwindcss` is pre-1.0 and floats on its 0.x line until it reaches 1.0.
 - Wire the `format` and `format:check` scripts required by `fe-build` to `prettier --write .` and `prettier --check .`.
 - CI runs `pnpm format:check`; a formatting diff fails the build.
 - Do not add per-file or inline `prettier-ignore` except around content whose layout is data (e.g. aligned tables in fixtures), with a reason nearby.
@@ -47,6 +48,7 @@ Every file type Prettier supports in the repository: TypeScript, CSS, JSON, Mark
 ## Verification
 
 - `pnpm format:check` exits 0.
+- `node -e "process.exit(require('./node_modules/prettier/package.json').version.startsWith('3.')?0:1)"` exits 0 (pinned major).
 - `.prettierrc` contains no options that merely restate or tweak defaults.
 - CI configuration contains a step that fails on unformatted files.
 

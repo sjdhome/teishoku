@@ -35,10 +35,12 @@ Applies wherever untyped reality enters the typed core: network responses, user 
 - Parse at the edge, then pass typed data inward. Use `.parse` where a failure is a bug (own API, env), `.safeParse` where failure is an expected case to handle (user input, third-party APIs).
 - Validate environment variables once, in a dedicated module imported at startup; the rest of the app imports the parsed result, never `process.env` directly.
 - Never bridge a boundary with `as` casts; a cast where a parse belongs is a review-blocking defect.
+- Version pin: `zod` 4 (minors and patches float; the next major enters only through a menu change with a Migrations entry).
 
 ## Verification
 
 - `pnpm typecheck` exits 0.
+- `node -e "process.exit(require('./node_modules/zod/package.json').version.startsWith('4.')?0:1)"` exits 0 (pinned major).
 - `rg -n "process\.env" --glob '*.ts' --glob '*.tsx'` — hits only in the env schema module (and framework config files).
 - `rg -n "as unknown as|as any"` returns nothing in boundary modules.
 

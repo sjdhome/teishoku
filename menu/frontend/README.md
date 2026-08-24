@@ -10,7 +10,8 @@ New slots enter as `planned` rows — a backlog, not a commitment — and are wr
 | --- | --- | --- |
 | [`fe-language`](fe-language.md) | Language and strictness settings | active |
 | [`fe-framework`](fe-framework.md) | Framework and rendering model | active |
-| [`fe-build`](fe-build.md) | Package manager and scripts contract | active |
+| [`fe-build`](fe-build.md) | Package manager, toolchain versions and scripts contract | active |
+| [`fe-node-manager`](fe-node-manager.md) | Node.js version management | active |
 | [`fe-styling`](fe-styling.md) | Styling approach | active |
 | [`fe-formatting`](fe-formatting.md) | Code formatting | active |
 | [`fe-components`](fe-components.md) | Component library policy | active |

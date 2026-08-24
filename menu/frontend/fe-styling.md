@@ -35,10 +35,12 @@ All component and page styling. A single global stylesheet is allowed only for w
 - Do not use `@apply` except for genuinely global primitives that cannot live in a component; a handful per project, not a pattern.
 - Conditional classes use the `cn` helper from `fe-components` (plain `clsx` in projects without it); never build class strings by ad-hoc concatenation.
 - Class order is enforced mechanically by `prettier-plugin-tailwindcss` (see `fe-formatting`); never hand-sort.
+- Version pin: `tailwindcss` 4 — the v4 line named in Decision (minors and patches float). The next major enters only through a menu change with a Migrations entry.
 
 ## Verification
 
 - Build succeeds and utilities take effect (a `bg-red-500` smoke test renders red).
+- `node -e "process.exit(require('./node_modules/tailwindcss/package.json').version.startsWith('4.')?0:1)"` exits 0 (pinned major).
 - `rg -n "@apply"` — hits are few and each is a deliberate global primitive.
 - `rg -n "styled-components|@emotion" package.json` returns nothing.
 - `rg -no "\-\[[^]]+\]" --glob '*.tsx' | sort | uniq -c | sort -rn | head` — no arbitrary value repeats across the codebase.

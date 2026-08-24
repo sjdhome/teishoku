@@ -16,3 +16,4 @@ fe-routing
 fe-project-layout
 fe-errors
 fe-e2e
+fe-node-manager

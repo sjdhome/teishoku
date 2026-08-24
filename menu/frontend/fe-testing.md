@@ -18,7 +18,7 @@ Unit tests for logic and component tests via Testing Library. End-to-end browser
 
 - Vitest runs TypeScript and ESM natively with zero transform configuration — the exact place where Jest setups chronically rot. Fast startup and watch mode keep the agent loop tight: write, run, fix, in seconds.
 - It deliberately mirrors Jest's API (`describe` / `it` / `expect`, mock functions), so the largest pool of testing idiom in agent training data transfers directly, without Jest's config burden.
-- First-class in the Vite ecosystem and healthy under independent maintenance (Vitest 3 line), with jsdom / happy-dom environments and Testing Library integration covering React component tests in Next.js projects.
+- First-class in the Vite ecosystem and healthy under independent maintenance, with jsdom / happy-dom environments and Testing Library integration covering React component tests in Next.js projects.
 
 ## Rejected
 
@@ -34,11 +34,13 @@ Unit tests for logic and component tests via Testing Library. End-to-end browser
 - Tests co-located with the code as `*.test.ts` / `*.test.tsx`; no parallel `__tests__` tree.
 - Add scripts on top of the `fe-build` contract: `"test": "vitest run"`, `"test:watch": "vitest"`. CI runs `pnpm test`.
 - Component tests assert through Testing Library queries (`getByRole` first); do not assert on implementation details or default to snapshot tests.
+- Version pins at this menu version (minors and patches float; next majors enter only through a menu change with a Migrations entry): `vitest` 4, `@testing-library/react` 16, `@testing-library/user-event` 14, `jsdom` 30, `@vitejs/plugin-react` 6.
 
 ## Verification
 
 - `pnpm test` exits 0 (also when no test files exist yet, via `--passWithNoTests` until the first test lands).
 - `vitest.config.ts` exists and typechecks.
+- `node -e "const M={vitest:4,'@testing-library/react':16,'@testing-library/user-event':14,jsdom:30,'@vitejs/plugin-react':6};for(const [p,m] of Object.entries(M))if(!require('./node_modules/'+p+'/package.json').version.startsWith(m+'.'))process.exit(1)"` exits 0 (pinned majors).
 - `rg -n "\"jest\"|from ['\"]jest" package.json` returns nothing.
 
 ## Sunset

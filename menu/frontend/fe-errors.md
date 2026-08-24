@@ -31,6 +31,7 @@ Two halves of one contract: how errors are contained and rendered (handling), an
 ## Implementation
 
 - Install with the wizard: `pnpm dlx @sentry/wizard@latest -i nextjs`; commit the generated config and instrumentation files. The DSN comes from the environment via the `fe-schema` env module.
+- Version pin: `@sentry/nextjs` 10 (minors and patches float; the next major enters only through a menu change with a Migrations entry). If the wizard installs a newer major, realign with `pnpm add @sentry/nextjs@10`.
 - Reporting is enabled only in production builds; development errors stay local. Start with conservative sampling (errors 100%, `tracesSampleRate` low) and change it deliberately, not reactively.
 - Place `error.tsx` at the segment level where a scoped fallback makes sense (usually per route group) plus a root `global-error.tsx`. Fallback UI shows a generic message and the error digest/event id — never raw messages or stacks.
 - Expected failures (invalid input, not-found, permission denied) return typed results or trigger `notFound()` / `redirect()`; do not throw-and-catch as control flow, and do not report them to Sentry.
@@ -39,6 +40,7 @@ Two halves of one contract: how errors are contained and rendered (handling), an
 ## Verification
 
 - `pnpm build` succeeds with the Sentry config in place.
+- `node -e "process.exit(require('./node_modules/@sentry/nextjs/package.json').version.startsWith('10.')?0:1)"` exits 0 (pinned major).
 - A deliberately thrown error in a test route renders the nearest `error.tsx` fallback and, in a production build, arrives as a Sentry event with readable (source-mapped) frames.
 - `rg -n "catch" --glob '*.ts' --glob '*.tsx'` — no catch block that swallows (logs without rethrow, result, or report).
 

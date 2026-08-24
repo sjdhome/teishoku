@@ -34,11 +34,13 @@ All interactive forms: registration, settings, multi-field data entry. A single 
 - Submit handlers call the Server Action; the action re-parses its input with the same schema (`fe-schema` — never trust the client copy of validation).
 - Use `register` for native inputs; reach for `Controller` only when wrapping a controlled component that cannot expose a ref.
 - Do not mirror form values into React state; read them via `watch`/`getValues` where needed.
+- Version pins at this menu version (minors and patches float; next majors enter only through a menu change with a Migrations entry): `react-hook-form` 7, `@hookform/resolvers` 5.
 
 ## Verification
 
 - `pnpm typecheck` exits 0 — form value types come from schemas, not hand-written interfaces.
 - `rg -n "formik" package.json` returns nothing.
+- `node -e "const M={'react-hook-form':7,'@hookform/resolvers':5};for(const [p,m] of Object.entries(M))if(!require('./node_modules/'+p+'/package.json').version.startsWith(m+'.'))process.exit(1)"` exits 0 (pinned majors).
 - Invalid input shows field-level errors without a server round-trip; the Server Action independently rejects the same invalid payload.
 
 ## Sunset

@@ -8,7 +8,7 @@ forbids: []
 
 ## Decision
 
-Use Next.js with the App Router as the application framework. React is implied and not a separate decision.
+Use Next.js with the App Router as the application framework, pinned at major version 16 for this menu version. React is implied and not a separate decision.
 
 ## Scope
 
@@ -35,11 +35,12 @@ The default for web applications: SaaS frontends, dashboards, anything with auth
 - Components are Server Components by default. Add `"use client"` only at interactive leaves (form inputs, stateful widgets), never at layout or page level without a stated reason.
 - Data mutations go through Server Actions or route handlers under `app/api/`; do not introduce a separate API server.
 - Follow the framework's file conventions (`layout.tsx`, `page.tsx`, `error.tsx`, `loading.tsx`, `not-found.tsx`) instead of hand-rolled equivalents.
-- Track the latest stable major of Next.js at each menu version; version-specific breaks are handled through this file's Migrations entries, not ad-hoc upgrades.
+- Next.js is pinned at major 16; minor and patch releases float within it. If the scaffolder installs a newer major, realign to the pinned one (`pnpm add next@16`). The next major is adopted only through a menu change with a Migrations entry, never ad hoc. React ships at the major the scaffolder installs alongside Next.js 16 — React 19 — and is not pinned separately.
 
 ## Verification
 
 - `pnpm build` completes without errors.
+- `node -e "const M={next:16,react:19};for(const [p,m] of Object.entries(M))if(!require('./node_modules/'+p+'/package.json').version.startsWith(m+'.'))process.exit(1)"` exits 0 (pinned majors).
 - No `pages/` directory exists at the project or `src/` root.
 - `rg -l '"use client"' app/ src/ 2>/dev/null` — each listed file is an interactive leaf, not a layout or page shell.
 
@@ -48,3 +49,4 @@ The default for web applications: SaaS frontends, dashboards, anything with auth
 - The App Router is deprecated or replaced by a successor routing model.
 - React's direction diverges from Next.js (or Vercel stewardship becomes a practical lock-in problem) badly enough that the ecosystem visibly migrates elsewhere.
 - The product surface shrinks to pure static content, where a content-first generator would be materially cheaper.
+- The pinned major (16) stops receiving security fixes while the ecosystem moves on — repin to the then-current major through a menu change with a Migrations entry.

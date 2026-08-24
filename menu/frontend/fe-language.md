@@ -8,7 +8,7 @@ forbids: []
 
 ## Decision
 
-Use TypeScript for all frontend code, with `strict: true`. No plain JavaScript source files.
+Use TypeScript for all frontend code, with `strict: true`. No plain JavaScript source files. TypeScript is pinned at major 5 at this menu version.
 
 ## Scope
 
@@ -44,10 +44,12 @@ Applies to every file that ships to or renders the frontend: application code, c
 - Do not use `any`. When a type is genuinely unknown at a boundary (network response, JSON parse), take it as `unknown` and narrow explicitly.
 - Do not use `@ts-ignore`. In the rare case an error must be suppressed, use `@ts-expect-error` with a trailing reason on the same line, so it self-expires when the underlying error goes away.
 - Do not weaken compiler options to make an error disappear. Fix the code, or narrow with a type guard.
+- Version pin: `typescript` 5 (minors and patches float). Newer majors exist — 7 is the native-port compiler line — but the pin moves only through a menu change with a Migrations entry, once the framework scaffold and typescript-eslint assume the new line.
 
 ## Verification
 
 - `pnpm typecheck` exits 0 (script provided by `fe-lint`).
+- `node -e "process.exit(require('./node_modules/typescript/package.json').version.startsWith('5.')?0:1)"` exits 0 (pinned major).
 - `rg -n "@ts-ignore" --glob '*.ts' --glob '*.tsx'` returns nothing.
 - `rg -n ": any\b|<any>|as any" --glob '*.ts' --glob '*.tsx'` returns nothing, or each hit has a written justification in review.
 

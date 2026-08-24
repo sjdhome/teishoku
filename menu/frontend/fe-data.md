@@ -35,10 +35,12 @@ Covers how data moves between server and client, and how server data is cached o
 - SWR keys are the request path (plus serialized params); no invented key naming scheme.
 - Mutations: call the Server Action or route handler, then reconcile with `mutate` (targeted revalidation; optimistic update only where UX demands it).
 - Local UI state (open/closed, selection, drafts): `useState` / `useReducer` / context. Introducing a client state library requires superseding this decision, not a quiet `pnpm add`.
+- Version pins at this menu version (minors and patches float; next majors enter only through a menu change with a Migrations entry): `ky` 2, `swr` 2.
 
 ## Verification
 
 - `rg -n "axios|zustand|jotai|@reduxjs" package.json` returns nothing.
+- `node -e "const M={ky:2,swr:2};for(const [p,m] of Object.entries(M))if(!require('./node_modules/'+p+'/package.json').version.startsWith(m+'.'))process.exit(1)"` exits 0 (pinned majors).
 - `rg -n "fetch\(" --glob '*.ts' --glob '*.tsx'` — hits only in `lib/api.ts` (and framework-generated code).
 - `pnpm build` completes; pages consuming SWR hooks render without hydration errors.
 

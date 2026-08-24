@@ -34,11 +34,13 @@ Semantic and correctness linting for all TypeScript source. Formatting is explic
 - Additional rules are allowed only with a comment stating why; keep the custom set near zero.
 - Wire the `fe-build` contract's `lint` script to `eslint .` (do not use the deprecated `next lint` wrapper). Add `"typecheck": "tsc --noEmit"` alongside the contract scripts; CI runs `pnpm lint` and `pnpm typecheck`.
 - Suppressions use single-line `eslint-disable-next-line <rule>` with a reason; file-wide or blanket disables are review-blocking.
+- Version pins at this menu version (minors and patches float; next majors enter only through a menu change with a Migrations entry): `eslint` 9, `typescript-eslint` 8, `eslint-config-prettier` 10. `eslint-config-next` follows the framework major (`fe-framework`, 16). ESLint 10 exists; the pin stays at 9 — the major the framework config and scaffold are verified against — until repinned.
 
 ## Verification
 
 - `pnpm lint` exits 0.
 - `pnpm typecheck` exits 0.
+- `node -e "const M={eslint:9,'typescript-eslint':8,'eslint-config-prettier':10};for(const [p,m] of Object.entries(M))if(!require('./node_modules/'+p+'/package.json').version.startsWith(m+'.'))process.exit(1)"` exits 0 (pinned majors).
 - `rg -n "eslint-disable(?!-next-line)" --pcre2 --glob '*.ts' --glob '*.tsx'` returns nothing.
 
 ## Sunset

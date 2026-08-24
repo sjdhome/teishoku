@@ -30,7 +30,8 @@ UI primitives and common composites (buttons, dialogs, forms UI, tables, dropdow
 
 ## Implementation
 
-- Initialize with `pnpm dlx shadcn@latest init`; commit `components.json`. Add components one at a time with `pnpm dlx shadcn@latest add <component>` — only the ones actually used, not a bulk import.
+- Initialize with `pnpm dlx shadcn@4 init`; commit `components.json`. Add components one at a time with `pnpm dlx shadcn@4 add <component>` — only the ones actually used, not a bulk import.
+- Version pin: the `shadcn` CLI is invoked at major 4 (never `@latest`; the next major enters only through a menu change with a Migrations entry). Generated components are vendored, so their dependencies (Radix, `clsx`, `tailwind-merge`) land at whatever the pinned CLI emits and are project-owned from then on; they are not pinned separately.
 - Generated components live in `components/ui/` and are project-owned: editing them is normal and expected. Application composites live in `components/` (or per `fe-project-layout` once it lands) and compose the primitives; do not put app logic inside `components/ui/`.
 - Re-running `add` for a component that already exists overwrites local edits — review the diff before accepting, never regenerate blindly.
 - Class merging uses the generated `cn` helper (`clsx` + `tailwind-merge`) from `lib/utils`; it supersedes bare `clsx` wherever components accept a `className` prop.
