@@ -44,6 +44,10 @@ The menu is organized by area, and areas are added only as real decisions accumu
 
 You are trusting one chef. The point of this repository is to make that trust inspectable: every decision records its rationale, rejected alternatives, applicable conditions and sunset criteria; the git history records every patch and reversal; advisories record what turned out to be wrong. Technical readers are welcome to audit; the menu's users borrow that public scrutiny.
 
+## License
+
+Dual-licensed by kind. Prose content — everything under `menu/`, `advisories/`, `pitfalls/` and `spec/`, and the documentation pages — is [CC BY 4.0](LICENSE-CC-BY-4.0): reuse it freely, commercially included, with attribution to sjdhome ([sjdhome.com](https://sjdhome.com)). Code — `scripts/`, `.github/`, `skill/`, and the code samples embedded in content files — is [MIT](LICENSE-MIT).
+
 ## Status
 
 Pre-1.0. No decisions published yet. Menu content is not open to contribution (one chef); pitfall reports and out-of-menu candidates are welcome as issues.
